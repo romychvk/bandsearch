@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    padding: 32px 20px;
+    color: #333;
+  }
+  h1 {
+    font-size: 22px;
+    color: #f06a28;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #888;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 16px;
+    margin: 24px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee;
+  }
+  .rule {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    position: relative;
+  }
+  .rule .field {
+    margin-bottom: 8px;
+  }
+  .rule label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 3px;
+  }
+  .rule input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .rule input:focus {
+    outline: none;
+    border-color: #f06a28;
+  }
+  .rule .remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #c00;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  .rule .remove-btn:hover {
+    background: #fee;
+    border-radius: 3px;
+  }
+  .add-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #f06a28;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .add-btn:hover { opacity: 0.9; }
+  .strip-section {
+    margin-top: 8px;
+  }
+  .strip-section input {
+    width: 100%;
+  }
+  .actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .save-btn {
+    padding: 10px 24px;
+    background: #f06a28;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .save-btn:hover { opacity: 0.9; }
+  .reset-btn {
+    padding: 10px 16px;
+    background: #eee;
+    color: #555;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: #ddd; }
+  .status {
+    color: #28a745;
+    font-size: 13px;
+    margin-left: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .status.visible { opacity: 1; }
+
+  /* Global strip words */
+  .global-strip input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .global-strip input:focus {
+    outline: none;
+    border-color: #f06a28;
+  }
+  .help {
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+  }
+  .ref {
+    margin-top: 28px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 14px 16px;
+    background: #f8f8f8;
+  }
+  .ref h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #555;
+  }
+  .ref table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .ref th {
+    text-align: left;
+    padding: 4px 8px;
+    border-bottom: 1px solid #ddd;
+    color: #666;
+    font-weight: 600;
+  }
+  .ref td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .ref code {
+    background: #eee;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ref p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <h1>BandSearch — Settings</h1>
+  <p class="subtitle">Configure which blog pages get search buttons and how titles are cleaned up.</p>
+
+  <h2>Global Strip Words</h2>
+  <div class="global-strip">
+    <input type="text" id="global-strip" placeholder="Review, Album Review, by">
+    <p class="help">Comma-separated words to remove from all titles before searching.</p>
+  </div>
+
+  <h2>Site Rules</h2>
+  <div id="rules-container"></div>
+  <button class="add-btn" id="add-rule">+ Add Rule</button>
+
+  <div class="actions">
+    <button class="save-btn" id="save">Save</button>
+    <button class="reset-btn" id="reset">Reset to Defaults</button>
+    <span class="status" id="status">Saved!</span>
+  </div>
+
+  <div class="ref">
+    <h3>Syntax Reference</h3>
+
+    <table>
+      <tr><th colspan="2">URL Pattern</th></tr>
+      <tr><td><code>*</code></td><td>Matches any sequence of characters</td></tr>
+      <tr>
+        <td><code>*example.com*</code></td>
+        <td>Any page on example.com</td>
+      </tr>
+      <tr>
+        <td><code>*example.com/blog*</code></td>
+        <td>Only /blog pages</td>
+      </tr>
+      <tr>
+        <td><code>*example.com/forum/viewtopic.php?t=*</code></td>
+        <td>Pages with query params (? is literal)</td>
+      </tr>
+    </table>
+
+    <table style="margin-top: 12px;">
+      <tr><th colspan="2">CSS Selector</th></tr>
+      <tr><td><code>h1.entry-title</code></td><td>&lt;h1 class="entry-title"&gt;</td></tr>
+      <tr><td><code>#topic-title</code></td><td>Element with id="topic-title"</td></tr>
+      <tr><td><code>.post_body > span</code></td><td>Direct &lt;span&gt; child of .post_body</td></tr>
+      <tr><td><code>h1, h2.title</code></td><td>Multiple selectors (first match wins)</td></tr>
+    </table>
+
+    <table style="margin-top: 12px;">
+      <tr><th colspan="2">Strip Words</th></tr>
+      <tr><td><code>Review</code></td><td>Remove literal text "Review"</td></tr>
+      <tr><td><code>/pattern/</code></td><td>Regex mode — wrap in <code>/</code> slashes</td></tr>
+      <tr><td><code>/^\([^)]+\)\s*/</code></td><td>Remove parenthesized prefix, e.g. "(Black Metal) "</td></tr>
+      <tr><td><code>/\s*-\s*\d{4},.*/</code></td><td>Remove " - 2026, MP3, 320 kbps"</td></tr>
+      <tr><td><code>/\s*\|.*$/</code></td><td>Remove everything after "|"</td></tr>
+    </table>
+
+    <p>
+      Dashes (–, —, -) between artist and album are automatically replaced with spaces.<br>
+      Global strip words apply to all rules. Per-rule strip words are applied in addition to global ones.
+    </p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

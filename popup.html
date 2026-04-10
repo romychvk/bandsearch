@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 320px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    padding: 16px;
+    color: #333;
+  }
+  h1 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #f06a28;
+  }
+  .field {
+    margin-bottom: 10px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #666;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #f06a28;
+  }
+  .buttons {
+    display: flex;
+    gap: 6px;
+  }
+  button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+  }
+  button.primary {
+    background: #f06a28;
+  }
+  button.secondary {
+    background: #555;
+  }
+  button:hover {
+    opacity: 0.9;
+  }
+  .options-link {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    text-decoration: none;
+  }
+  .options-link:hover {
+    color: #f06a28;
+  }
+</style>
+</head>
+<body>
+  <h1>BandSearch</h1>
+
+  <div class="field">
+    <label>Artist / Album</label>
+    <input type="text" id="query" placeholder="Vomitory – In Death Throes" autofocus>
+  </div>
+
+  <div class="buttons">
+    <button class="primary" data-platform="bandcamp">Bandcamp</button>
+    <button class="secondary" data-platform="youtube">YouTube</button>
+    <button class="secondary" data-platform="spotify">Spotify</button>
+  </div>
+
+  <a href="#" id="options-link" class="options-link">Settings</a>
+
+  <script src="popup.js"></script>
+</body>
+</html>
